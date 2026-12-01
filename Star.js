@@ -1,42 +1,68 @@
-export default class starPlayer {
-    xPos;
-    yPos;
-    radius;
-    vy;
-    gravity;
+export default class StarPlayer {
 
     constructor(img) {
-        this.img =img;
-        this.radius = 100;
+        // Appearance
+        this.img = img;
+
+        // Size
+        this.width = 60;
+        this.height = 60;
+
+        // Position
         this.xPos = 50;
-        this.yPos = height - this.radius;
+        this.yPos = height - this.height; // Start on the ground
+
+        // Movement
+        this.vx = 0;
         this.vy = 0;
+
+        this.speed = 5;
+        this.jumpForce = -15;
         this.gravity = 1;
     }
 
-    draw() {
-        rect(this.xPos, this.yPos, this.radius, this.radius);
-    }
-
-    jump() {
-        if (this.yPos == height - this.radius){
-        this.vy = -25;
-        }
-    }
-
-    move() {
-        this.yPos += this.vy;
-        this.vy += this.gravity;
-        this.yPos = constrain(this.yPos, 0, height - this.radius);
-    }
-    //telling the class to access the png
+    // Display the star image
     show() {
         image(
             this.img,
             this.xPos,
             this.yPos,
-            this.radius,
-            this.radius
+            this.width,
+            this.height
         );
+    }
+
+    move() {
+
+        // Horizontal movement
+        if (keyIsDown(LEFT_ARROW) || keyIsDown(65)) {
+            this.vx = -this.speed;
+        }
+        else if (keyIsDown(RIGHT_ARROW) || keyIsDown(68)) {
+            this.vx = this.speed;
+        }
+        else {
+            this.vx = 0;
+        }
+
+        // Apply horizontal movement
+        this.xPos += this.vx;
+
+        // Apply gravity
+        this.yPos += this.vy;
+        this.vy += this.gravity;
+
+        // Keep character inside canvas
+        this.xPos = constrain(
+            this.xPos,
+            0,
+            width - this.width
+        );
+}
+
+    jump() {
+        if (this.yPos == height - 100){
+        this.vy = this.jumpForce;
+        }
     }
 }

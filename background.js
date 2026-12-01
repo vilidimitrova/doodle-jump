@@ -1,4 +1,4 @@
-export default class Background {
+export default class Setting {
   stars = [];
   progress = 0;
 
