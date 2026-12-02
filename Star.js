@@ -17,7 +17,7 @@ export default class StarPlayer {
         this.vy = 0;
 
         this.speed = 5;
-        this.jumpForce = -15;
+        this.jumpForce = 15;
         this.gravity = 1;
     }
 
@@ -51,18 +51,20 @@ export default class StarPlayer {
         // Apply gravity
         this.yPos += this.vy;
         this.vy += this.gravity;
+        if (this.vy > 0  ) {
+          this.vy = 0;
+           this.yPos= height - this.height;
+           console.log(this.vy);
+           console.log(this.yPos);
+       }
 
         // Keep character inside canvas
-        this.xPos = constrain(
-            this.xPos,
-            0,
-            width - this.width
-        );
+        //this.xPos = constrain( this.xPos,0, width - this.width );
 }
 
     jump() {
-        if (this.yPos == height - 100){
-        this.vy = this.jumpForce;
+        if (this.yPos == height - this.height) {
+        this.vy = -15;
         }
     }
 }

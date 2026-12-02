@@ -24,14 +24,14 @@ function setup() {
 function draw() {
   setting.progress = 0.5;
   setting.display();
-  gameCharacter.move();
-  gameCharacter.show();
 
   // loop that updates and draws every cloud
   for (let i = 0; i < platforms.length; i++) {
     platforms[i].update();
     platforms[i].draw();
   }
+  gameCharacter.move();
+  gameCharacter.show();
 }
 
 function keyPressed() {
