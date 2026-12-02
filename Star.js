@@ -64,7 +64,7 @@ export default class StarPlayer {
 
     jump() {
         if (this.yPos == height - this.height) {
-        this.vy = -15;
+        this.vy -= this.jumpForce
         }
     }
 }
