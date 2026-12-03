@@ -3,6 +3,7 @@ export default class Platform {
   yPos;
   width;
   height;
+  cloudColor = "white";
 
   constructor(x, y, width, height) {
     this.xPos = x;
@@ -13,7 +14,7 @@ export default class Platform {
 
   draw() {
     noStroke();
-    fill("white");
+    fill(this.cloudColor);
     rect(this.xPos, this.yPos, this.width, this.height, 10);
     circle(this.xPos + this.width * 0.2, this.yPos, this.height * 1.6);
     circle(this.xPos + this.width * 0.65, this.yPos - 3, this.height * 2);
