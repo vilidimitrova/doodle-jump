@@ -2,6 +2,8 @@ import StarPlayer from "./Star.js";
 import Setting from "./background.js";
 import Platform from "./platform.js";
 import MovingPlatform from "./movingPlatform.js";
+import BreakingPlatform from "./breakingPlatform.js";
+import Button from "./button.js";
 
 let platforms = []; // array that holds all the clouds
 let img;
@@ -53,6 +55,7 @@ function draw() {
   }
   gameCharacter.move();
   gameCharacter.show();
+  }
 }
 
 function mouseClicked() {
