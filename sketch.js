@@ -2,6 +2,7 @@ import StarPlayer from "./Star.js";
 import Setting from "./background.js";
 import Platform from "./platform.js";
 import MovingPlatform from "./movingPlatform.js";
+import BreakingPlatform from "./breakingPlatform.js";
 
 let platforms = []; // array that holds all the clouds
 let img;
@@ -18,6 +19,8 @@ function setup() {
   gameCharacter = new StarPlayer(img); //using the star class
   platforms.push(new Platform(100, 500, 200, 20)); // add a platform
   platforms.push(new MovingPlatform(100, 300, 120, 20)); // add a moving platform
+  platforms.push(new MovingPlatform(100, 300, 120, 20)); // add a moving platform
+  platforms.push(new BreakingPlatform(200, 400, 120, 20)); // add a breaking platform
 }
 
 //displaying our images
@@ -26,9 +29,14 @@ function draw() {
   setting.display();
 
   // loop that updates and draws every cloud
-  for (let i = 0; i < platforms.length; i++) {
+  for (let i = platforms.length - 1; i >= 0; i--) {
     platforms[i].update();
     platforms[i].draw();
+
+    // remove clouds that have fallen off the screen
+    if (platforms[i].isGone()) {
+      platforms.splice(i, 1);
+    }
   }
   gameCharacter.move();
   gameCharacter.show();
