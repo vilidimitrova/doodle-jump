@@ -21,4 +21,9 @@ export default class Platform {
   }
 
   update() {}
+
+  // normal clouds don't disappear
+  isGone() {
+    return false;
+  }
 }
