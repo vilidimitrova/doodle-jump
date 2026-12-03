@@ -1,6 +1,6 @@
 export default class StarPlayer {
 
-    constructor(img) {
+    constructor(x, y, img) {
         // Appearance
         this.img = img;
 
@@ -9,16 +9,16 @@ export default class StarPlayer {
         this.height = 60;
 
         // Position
-        this.xPos = 50;
-        this.yPos = height - this.height; // Start on the ground
+        this.xPos = x;
+        this.yPos = y; // Start on the ground
 
         // Movement
         this.vx = 0;
         this.vy = 0;
 
         this.speed = 5;
-        this.jumpForce = 15;
         this.gravity = 1;
+        this.jumpForce = 25;
     }
 
     // Display the star image
@@ -30,6 +30,13 @@ export default class StarPlayer {
             this.width,
             this.height
         );
+    }
+
+    jump() {
+        if (this.yPos == height - this.height) {
+            this.vy = -this.jumpForce;
+            console.log(this.vy);
+        }
     }
 
     move() {
@@ -49,22 +56,13 @@ export default class StarPlayer {
         this.xPos += this.vx;
 
         // Apply gravity
-        this.yPos += this.vy;
         this.vy += this.gravity;
-        if (this.vy > 0  ) {
-          this.vy = 0;
-           this.yPos= height - this.height;
-           console.log(this.vy);
-           console.log(this.yPos);
-       }
+        this.yPos += this.vy;
 
+        if (this.yPos + this.height >= height) {
+           this.yPos= height - this.height;
+       }
         // Keep character inside canvas
         //this.xPos = constrain( this.xPos,0, width - this.width );
-}
-
-    jump() {
-        if (this.yPos == height - this.height) {
-        this.vy -= this.jumpForce
-        }
     }
 }
