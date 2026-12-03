@@ -52,8 +52,13 @@ function draw() {
   for (let i = platforms.length - 1; i >= 0; i--) {
     platforms[i].update();
     platforms[i].draw();
+    }
+    gameCharacter.move();
+
+  // Check collision with every platform
+  for (let i = 0; i < platforms.length; i++) {
+    gameCharacter.landOnPlatform(platforms[i]);
   }
-  gameCharacter.move();
   gameCharacter.show();
   }
 }

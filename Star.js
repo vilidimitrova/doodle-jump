@@ -18,7 +18,9 @@ export default class StarPlayer {
 
         this.speed = 5;
         this.gravity = 1;
-        this.jumpForce = 25;
+        this.jumpForce = 20;
+
+        this.currentPlatform = null; //absense of a obejct value or not currently on a platform
     }
 
     // Display the star image
@@ -31,12 +33,16 @@ export default class StarPlayer {
             this.height
         );
     }
-
+    // Make the star jump if it's on the ground or on a platform
     jump() {
-        if (this.yPos == height - this.height) {
-            this.vy = -this.jumpForce;
-            console.log(this.vy);
+       if (
+        this.yPos == height - this.height || //checking if star is on the ground of also on a platform
+        this.currentPlatform !== null //true if the star is on a platform
+        ) { // basically if the star is on the ground or on a platform then it can jump
+        this.vy = -this.jumpForce;
+        this.currentPlatform = null;
         }
+            console.log(this.vy);
     }
 
     move() {
@@ -61,8 +67,44 @@ export default class StarPlayer {
 
         if (this.yPos + this.height >= height) {
            this.yPos= height - this.height;
+           this.vy = 0;
+           this.currentPlatform = null; // Reset ground collision to allow jumping again
        }
-        // Keep character inside canvas
-        //this.xPos = constrain( this.xPos,0, width - this.width );
+    }
+    
+    // Check if the star overlaps the platform
+    checkCollision(platform) {
+    if (
+        this.xPos + this.width > platform.xPos &&
+        this.xPos < platform.xPos + platform.width &&
+        this.yPos + this.height > platform.yPos &&
+        this.yPos + this.height < platform.yPos + platform.height
+        ) {
+            return true;
+        }
+            return false;
+    }
+
+    landOnPlatform(platform) {
+        // check if the velocity equals or is greater than 0, 
+        // then the check collision code above and also the position of the platform
+        // then it resets the y position of the star to be on top of the platform and sets the velocity to 0
+    if (
+        this.vy >= 0 &&
+        this.xPos + this.width > platform.xPos &&
+        this.xPos < platform.xPos + platform.width &&
+        this.yPos + this.height - this.vy <= platform.yPos &&
+        this.yPos + this.height >= platform.yPos
+        ) {
+
+        this.yPos = platform.yPos - this.height;
+        this.vy = 0;
+
+        this.currentPlatform = platform; // set it to have the platform value instead of null so that it can jump again when on a platform
+
+        return true;
+    }
+
+    return false;
     }
 }
