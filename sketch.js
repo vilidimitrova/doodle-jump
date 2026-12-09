@@ -14,9 +14,9 @@ let setting;
 let cameraY = 0;
 
 const gameState = {
-    lose: "gameLose",
-    intro: "gameIntro",
-    active: "gameActive",
+  lose: "gameLose",
+  intro: "gameIntro",
+  active: "gameActive",
 };
 //  Track the current gamestate, intro by default
 let currentGameState = gameState.intro;
@@ -31,6 +31,7 @@ function preload() {
 function setup() {
   createCanvas(400, 600);
   setting = new Setting(100); //using the setting class
+  platforms.push(new BreakingPlatform(200, 400, 120, 20)); // add a breaking platform
   gameCharacter = new StarPlayer(100, 500, img); //using the star class
   platforms.push(new Platform(100, 500, 200, 20));
   platforms.push(new MovingPlatform(220, 400, 120, 20));
@@ -157,7 +158,7 @@ function mouseClicked() {
     cameraY = 0;
     }
 }
-  
+
 //making the functions accessible globally
 //this fixed the problem of the functions never being read
 window.preload = preload;
