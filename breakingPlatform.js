@@ -25,4 +25,15 @@ export default class BreakingPlatform extends Platform {
   isGone() {
     return this.yPos > height;
   }
+
+  // overrides canLandOn(): a broken cloud can't hold the star
+  canLandOn() {
+    return !this.broken;
+  }
+
+  // overrides onLanding(): the cloud breaks and the star doesn't jump
+  onLanding(star) {
+    this.breakApart();
+    star.currentPlatform = null; // the star is no longer standing on anything
+  }
 }
