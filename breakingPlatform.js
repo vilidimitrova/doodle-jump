@@ -10,8 +10,11 @@ export default class BreakingPlatform extends Platform {
   }
 
   // calls when the star lands on the cloud
+  //0.5 second delay because it breaks to fast without one
   breakApart() {
-    this.broken = true;
+    setTimeout(() => {
+      this.broken = true;
+    }, 500);
   }
 
   // overrides update() from Platform
@@ -24,5 +27,16 @@ export default class BreakingPlatform extends Platform {
   // true when the cloud has fallen off the bottom of the canvas
   isGone() {
     return this.yPos > height;
+  }
+
+  // overrides canLandOn(): a broken cloud can't hold the star
+  canLandOn() {
+    return !this.broken;
+  }
+
+  // overrides onLanding(): the cloud breaks and the star doesn't jump
+  onLanding(platform) {
+    this.breakApart();
+    this.currentPlatform = platform; // the star is no longer standing on anything
   }
 }

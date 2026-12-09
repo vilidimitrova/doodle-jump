@@ -24,7 +24,7 @@ export default class Button {
             this.yPos + this.height - Math.abs(this.height - this.yPos)
         );
         pop();
-    }
+        }
 
     isHovered() {
         if (

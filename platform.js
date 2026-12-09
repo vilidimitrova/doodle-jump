@@ -22,6 +22,15 @@ export default class Platform {
 
   update() {}
 
+  canLandOn() {
+    return true;
+  }
+
+  // this is what happens when the star lands; a normal cloud makes the star jump
+  onLanding(star) {
+    star.jump();
+  }
+
   // normal clouds don't disappear
   isGone() {
     return false;

@@ -1,3 +1,5 @@
+import platform from "platform";
+
 export default class StarPlayer {
 
     constructor(x, y, img) {
@@ -18,7 +20,7 @@ export default class StarPlayer {
 
         this.speed = 5;
         this.gravity = 1;
-        this.jumpForce = 20;
+        this.jumpForce =15;
 
         this.currentPlatform = null; //absense of a obejct value or not currently on a platform
     }
@@ -108,3 +110,4 @@ export default class StarPlayer {
     return false;
     }
 }
+
