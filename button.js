@@ -1,9 +1,4 @@
 export default class Button {
-    xPos;
-    yPos;
-    width;
-    height;
-    text;
 
     constructor(x, y, width, height, text) {
         this.xPos = x;
@@ -18,11 +13,11 @@ export default class Button {
         textSize(20);
         textAlign(CENTER, CENTER);
         rect(this.xPos, this.yPos, this.width, this.height);
-        text(
-            this.text,
-            this.width + this.xPos - Math.abs(this.width - this.xPos),
-            this.yPos + this.height - Math.abs(this.height - this.yPos)
-        );
+         text(
+        this.text,
+        this.xPos + this.width / 2,
+        this.yPos + this.height / 2
+    );
         pop();
         }
 

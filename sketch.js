@@ -22,7 +22,7 @@ const gameState = {
 let currentGameState = gameState.intro;
 // Make an introductory button
 const startButton = new Button(100, 150, 200, 100, "Start");
-const restartButton = new Button(100, 150, 200, 100, "Restart");
+const restartButton = new Button(100, 400, 200, 60, "Restart");
 
 function preload() {
   img = loadImage("star.png"); //image of star
@@ -31,7 +31,6 @@ function preload() {
 function setup() {
   createCanvas(400, 600);
   setting = new Setting(100); //using the setting class
-  platforms.push(new BreakingPlatform(200, 400, 120, 20)); // add a breaking platform
   gameCharacter = new StarPlayer(100, 500, img); //using the star class
   platforms.push(new Platform(100, 500, 200, 20));
   platforms.push(new MovingPlatform(220, 400, 120, 20));
@@ -52,8 +51,10 @@ function keyPressed() {
 
 //displaying our images
 function draw() {
-  setting.progress = 0.5;
-  setting.display();
+   if (currentGameState !== gameState.lose) {
+      setting.progress = 0.5;
+      setting.display();
+  }
 
   if (currentGameState === gameState.intro) {
         startButton.draw();
@@ -103,7 +104,6 @@ function draw() {
 
         pop();
     } else if (currentGameState === gameState.lose) {
-        restartButton.draw();
 
         // Death screen
         fill(255, 0, 0);
@@ -114,7 +114,19 @@ function draw() {
         fill(255);
         textSize(20);
         text("You fell!", width / 2, 350);
+         //drawing the restart button manually
+         // Draw restart button manually
+          push();
 
+          fill(200);
+          rect(100, 400, 200, 60);
+
+          fill(0);
+          textSize(30);
+          textAlign(CENTER, CENTER);
+          text("Restart", 200, 430);
+
+          pop();
     }
 }
 
@@ -148,14 +160,36 @@ function removeOldPlatforms() {
     }
 }
 
+function resetGame() {
+    // Clear all existing platforms
+    platforms.length = 0;
+
+    // Recreate the starting platforms
+    platforms.push(new Platform(100, 500, 200, 20));
+    platforms.push(new MovingPlatform(220, 400, 120, 20));
+    platforms.push(new MovingPlatform(40, 300, 120, 20));
+    platforms.push(new BreakingPlatform(200, 200, 120, 20));
+
+    // Reset the star
+    gameCharacter = new StarPlayer(100, 500, img);
+
+    // Reset camera
+    cameraY = 0;
+
+    // Reset highest platform position
+    highestPlatformY = Math.min(
+        ...platforms.map(platform => platform.yPos)
+    );
+}
+
 function mouseClicked() {
     if (currentGameState === gameState.intro && startButton.isHovered()) {
         currentGameState = gameState.active;
         cameraY = 0;
     }
     else if (currentGameState === gameState.lose && restartButton.isHovered()) {
-    currentGameState = gameState.active;
-    cameraY = 0;
+        resetGame();
+        currentGameState = gameState.active;
     }
 }
 
@@ -167,3 +201,4 @@ window.draw = draw;
 window.removeOldPlatforms = removeOldPlatforms;
 window.keyPressed = keyPressed;
 window.mouseClicked = mouseClicked;
+window.resetGame = resetGame;
