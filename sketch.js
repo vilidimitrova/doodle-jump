@@ -37,6 +37,7 @@ function setup() {
   platforms.push(new MovingPlatform(40, 300, 120, 20));
   platforms.push(new BreakingPlatform(200, 200, 120, 20));
   // Find the highest existing platform
+  //usuing the array platforms and using .map to go through every collections yPos
     highestPlatformY = Math.min(
         ...platforms.map(platform => platform.yPos));
     
@@ -54,32 +55,34 @@ function draw() {
    if (currentGameState !== gameState.lose) {
       setting.progress = 0.5;
       setting.display();
-  }
+  } //allows for the death screen to pop up in front of the setting
 
   if (currentGameState === gameState.intro) {
         startButton.draw();
-  }else if (currentGameState === gameState.active) {
-  // loop that updates and draws every cloud
-  for (let i = platforms.length - 1; i >= 0; i--) {
+
+    }else if (currentGameState === gameState.active) {
+        // loop that updates and draws every cloud
+    for (let i = platforms.length - 1; i >= 0; i--) {
     platforms[i].update();
+    
     if (platforms[i].isGone()) {
         platforms.splice(i, 1);
-      }
-      }
+        }
+    }
 
     // Generate platforms when needed
     if (highestPlatformY + cameraY > -100) {
     generatePlatforms();
     removeOldPlatforms();
     }
+
     gameCharacter.move();
 
-  // Check collision with every platform
+    // Check collision with every platform
     for (let i = 0; i < platforms.length; i++) {
-      if (
-        platforms[i].canLandOn() &&
-        gameCharacter.landOnPlatform(platforms[i])
-      ) {
+      if (platforms[i].canLandOn() &&
+        gameCharacter.landOnPlatform(platforms[i])) {
+
         platforms[i].onLanding(gameCharacter);
       }
     }
@@ -103,6 +106,7 @@ function draw() {
         gameCharacter.show();
 
         pop();
+        
     } else if (currentGameState === gameState.lose) {
 
         // Death screen
@@ -138,14 +142,23 @@ function generatePlatforms() {
     // Create a platform above the highest platform
     let newY = highestPlatformY - platformGap;
 
-    // Add the new platform
-    platforms.push(
-        new Platform(randomX, newY, 120, 20)
-    );
+    // Randomly choose a platform type out of the three options
+    let platformType = random(0, 3);
+
+    if (platformType < 1) {
+        platforms.push(new Platform(randomX, newY, 120, 20));
+    } 
+    else if (platformType < 2) {
+        platforms.push(new BreakingPlatform(randomX, newY, 120, 20));
+    } 
+    else {
+        platforms.push(new MovingPlatform(randomX, newY, 120, 20));
+    }
 
     // Update the highest platform position
     highestPlatformY = newY;
 }
+
 
 function removeOldPlatforms() {
 
@@ -154,7 +167,7 @@ function removeOldPlatforms() {
         // Check if platform is below the screen
         if (platforms[i].yPos + cameraY > height) {
 
-            // Remove platform
+            // Remove 1 platform
             platforms.splice(i, 1);
         }
     }
@@ -188,6 +201,7 @@ function mouseClicked() {
         cameraY = 0;
     }
     else if (currentGameState === gameState.lose && restartButton.isHovered()) {
+        //using the resetgame function
         resetGame();
         currentGameState = gameState.active;
     }
