@@ -12,6 +12,7 @@ let img;
 let gameCharacter; //name for object or the star
 let setting;
 let cameraY = 0;
+let score = 0;
 
 const gameState = {
   lose: "gameLose",
@@ -91,6 +92,8 @@ function draw() {
       cameraY = height * 0.4 - gameCharacter.yPos;
     }
 
+    score = Math.floor(cameraY / 10); // adds 1 point for every 10 pixels climbed
+
     // Check if player falls off the screen
     if (gameCharacter.yPos + cameraY > height) {
       currentGameState = gameState.lose;
@@ -105,6 +108,16 @@ function draw() {
     gameCharacter.show();
 
     pop();
+
+    // score counter in the top left
+    push();
+    fill("white");
+    stroke("black");
+    strokeWeight(3);
+    textSize(24);
+    textAlign(LEFT, TOP);
+    text(`Score: ${score}`, 10, 10);
+    pop();
   } else if (currentGameState === gameState.lose) {
     // Death screen
     fill(255, 0, 0);
@@ -115,6 +128,7 @@ function draw() {
     fill(255);
     textSize(20);
     text("You fell!", width / 2, 350);
+    text(`Score: ${score}`, width / 2, 385);
     //drawing the restart button manually
     // Draw restart button manually
     push();
@@ -178,6 +192,9 @@ function resetGame() {
 
   // Reset camera
   cameraY = 0;
+
+  // Reset score
+  score = 0;
 
   // Reset highest platform position
   highestPlatformY = Math.min(...platforms.map((platform) => platform.yPos));
