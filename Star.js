@@ -18,8 +18,8 @@ export default class StarPlayer {
     this.vy = 0;
 
     this.speed = 5;
-    this.gravity = 1;
-    this.jumpForce = 15;
+    this.gravity = 0.5;
+    this.jumpForce = 11;
 
     this.currentPlatform = null; //absense of a obejct value or not currently on a platform
   }
