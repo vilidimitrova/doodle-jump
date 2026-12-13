@@ -6,7 +6,7 @@ export default class BreakingPlatform extends Platform {
 
   constructor(x, y, width, height) {
     super(x, y, width, height);
-    this.cloudColor = "lightgray";
+    this.cloudColor = "darkgray";
   }
 
   // calls when the star lands on the cloud
